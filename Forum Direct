@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="nl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Direct | Vervang de Particratie door Directe Democratie &amp; AI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0E2244',
+                            dark: '#09162E',
+                            light: '#1B3664'
+                        },
+                        gold: {
+                            DEFAULT: '#D6A835',
+                            light: '#E6BF5A',
+                            dark: '#B58B22'
+                        },
+                        civic: '#F8F9FA'
+                    },
+                    fontFamily: {
+                        heading: ['Montserrat', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .geo-corner-tl {
+            clip-path: polygon(0 0, 100% 0, 0 100%);
+        }
+        .geo-corner-br {
+            clip-path: polygon(100% 0, 100% 100%, 0 100%);
+        }
+        .network-bg {
+            background-image: radial-gradient(#CBD5E1 1.2px, transparent 1.2px);
+            background-size: 28px 28px;
+        }
+        /* Interactieve budget-sliders */
+        input[type="range"].civic-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: #E2E8F0;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"].civic-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #0E2244;
+            border: 3px solid #D6A835;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(14, 34, 68, 0.25);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].civic-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        input[type="range"].civic-slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #0E2244;
+            border: 3px solid #D6A835;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(14, 34, 68, 0.25);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-navy">
+
+    <!-- ==================== NAVIGATIE HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Forum Direct Logo (Inline SVG) -->
+                <a href="#" class="flex items-center gap-3.5 focus:outline-none group" aria-label="Forum Direct Home">
+                    <svg class="w-12 h-10 flex-shrink-0" viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M46 14C26.1177 14 10 28.3269 10 46C10 54.456 13.684 62.147 19.708 67.878L14 82L30.25 75.81C35.12 77.24 40.44 78 46 78C65.8823 78 82 63.6731 82 46C82 28.3269 65.8823 14 46 14Z" stroke="#0E2244" stroke-width="6.5" stroke-linejoin="round"/>
+                        <path d="M74 14C93.8823 14 110 28.3269 110 46C110 54.456 106.316 62.147 100.292 67.878L106 82L89.75 75.81C84.88 77.24 79.56 78 74 78C54.1177 78 38 63.6731 38 46C38 28.3269 54.1177 14 74 14Z" stroke="#0E2244" stroke-width="6.5" stroke-linejoin="round"/>
+                        <path d="M35 16C39 31 48 41 60 46C72 41 81 31 85 16" stroke="#D6A835" stroke-width="5.5" stroke-linecap="round"/>
+                        <path d="M35 76C39 61 48 51 60 46C72 51 81 61 85 76" stroke="#D6A835" stroke-width="5.5" stroke-linecap="round"/>
+                        <circle cx="60" cy="46" r="7.5" fill="#0E2244" stroke="#FFFFFF" stroke-width="2"/>
+                    </svg>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-black text-xl sm:text-2xl tracking-tight text-navy leading-none">
+                            FORUM <span class="text-gold">DIRECT</span>
+                        </span>
+                        <span class="text-[11px] font-semibold tracking-wider uppercase text-slate-400 mt-1">
+                            Systeemhervorming • Directe Democratie • AI
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigatie -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-navy">
+                    <a href="#systeemhervorming" class="hover:text-gold-dark transition-colors py-2">6 Systeemhervormingen</a>
+                    <a href="#gelekte-begrotingstabel" class="hover:text-gold-dark transition-colors py-2">Gelekte Tabel 12 Dec</a>
+                    <a href="#ai-burgerprofiel-tool" class="hover:text-gold-dark transition-colors py-2 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-gold"></span>
+                        AI-Profiel &amp; Begroting
+                    </a>
+                    <a href="#ai-burgerprofiel-tool" class="bg-navy hover:bg-navy-light text-white px-5 py-2.5 rounded-xl transition-all shadow-sm font-heading font-bold text-xs uppercase tracking-wider">
+                        Start AI-Stempas
+                    </a>
+                </nav>
+
+                <!-- Mobiele Menu Knop -->
+                <button id="mobile-menu-btn" type="button" class="lg:hidden p-3 rounded-xl text-navy hover:bg-slate-100 focus:outline-none" aria-label="Menu openen">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobiel Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#systeemhervorming" class="block px-4 py-3 rounded-xl text-base font-semibold text-navy hover:bg-slate-50">6 Systeemhervormingen</a>
+            <a href="#gelekte-begrotingstabel" class="block px-4 py-3 rounded-xl text-base font-semibold text-navy hover:bg-slate-50">Gelekte Begrotingstabel (12 dec)</a>
+            <a href="#ai-burgerprofiel-tool" class="block px-4 py-3 rounded-xl text-base font-bold text-center bg-navy text-white mt-2">Simuleer AI-Profiel &amp; Begroting</a>
+        </div>
+    </header>
+
+    <!-- ==================== SECTIE 1: HERO & POLITIEK MANIFEST ==================== -->
+    <section class="relative bg-white overflow-hidden border-b border-slate-200">
+        <!-- Geometrische hoekaccenten -->
+        <div class="absolute top-0 left-0 w-28 h-28 sm:w-44 sm:h-44 bg-navy geo-corner-tl pointer-events-none"></div>
+        <div class="absolute top-0 left-0 w-36 h-36 sm:w-56 sm:h-56 bg-gold/25 geo-corner-tl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-28 h-28 sm:w-44 sm:h-44 bg-gold/20 geo-corner-br pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-20 h-20 sm:w-32 sm:h-32 bg-navy geo-corner-br pointer-events-none"></div>
+
+        <!-- Subtiele lichtgrijze netwerkknooppunten -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-65" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#E2E8F0" stroke-width="1.5">
+                <line x1="10%" y1="20%" x2="26%" y2="12%" />
+                <line x1="26%" y1="12%" x2="40%" y2="24%" />
+                <line x1="72%" y1="14%" x2="88%" y2="26%" />
+                <line x1="14%" y1="78%" x2="30%" y2="66%" />
+                <line x1="68%" y1="76%" x2="86%" y2="62%" />
+            </g>
+            <g fill="#CBD5E1">
+                <circle cx="10%" cy="20%" r="4" />
+                <circle cx="26%" cy="12%" r="5" fill="#D6A835" />
+                <circle cx="72%" cy="14%" r="4.5" />
+                <circle cx="88%" cy="26%" r="4" fill="#0E2244" />
+                <circle cx="14%" cy="78%" r="4.5" fill="#D6A835" />
+                <circle cx="86%" cy="62%" r="4.5" fill="#D6A835" />
+            </g>
+        </svg>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-navy text-xs font-heading font-bold uppercase tracking-wider mb-6">
+                    <span class="w-2 h-2 rounded-full bg-gold"></span>
+                    <span>Politiek Manifest • Na de val van de regering (12 dec 2026)</span>
+                </div>
+
+                <h1 class="font-heading font-black text-3xl sm:text-5xl lg:text-[52px] text-navy tracking-tight leading-[1.13] mb-6">
+                    Het systeem is kapot. <span class="text-gold-dark">Vervang de particratie door Directe Democratie.</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-3xl mx-auto">
+                    De val van de federale regering over de laatste <strong>€ 1,1 miljard</strong> uit de begrotingstabel bewijst dat ons politiek bestel niet langer werkt. België heeft geen nieuwe achterkamer-coalitie nodig, maar <strong class="text-navy">nieuwe wetgeving</strong>: schaf de partijfinanciering af, verklein de parlementen drastisch, maak ministers opnieuw uitvoerders die steunen op experten van de administratie, en geef burgers via een persoonlijk AI-profiel permanente beslissingsmacht.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                    <a href="#systeemhervorming" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-light text-white font-heading font-bold text-sm px-7 py-4 rounded-xl shadow-md transition-all">
+                        <span>Lees ons Institutioneel Plan</span>
+                        <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                        </svg>
+                    </a>
+                    <a href="#ai-burgerprofiel-tool" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-navy border-2 border-navy/20 hover:border-navy font-heading font-bold text-sm px-7 py-4 rounded-xl transition-all">
+                        <span class="w-2 h-2 rounded-full bg-gold"></span>
+                        <span>Los zelf de gelekte begroting op</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Democratische Rolverdeling & Beslissingsdemarcatie -->
+            <div class="mt-14 pt-10 border-t border-slate-200/90">
+                <div class="text-center mb-6">
+                    <span class="text-xs font-heading font-bold uppercase tracking-widest text-gold-dark">Nieuwe Grondwettelijke &amp; Wettelijke Rolverdeling</span>
+                    <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-navy mt-1">
+                        Wie doet wat in een moderne directe democratie?
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Rol 1: De Burger & AI-profiel -->
+                    <div class="bg-civic rounded-3xl p-6 sm:p-7 border-2 border-gold/40 shadow-sm relative overflow-hidden">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-gold text-navy font-heading font-black text-base flex items-center justify-center shadow-sm">
+                                AI
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-heading font-bold uppercase tracking-wider text-gold-dark">De Inhoudelijke Beslisser</span>
+                                <h3 class="font-heading font-extrabold text-lg text-navy">De Burger via persoonlijk AI-Profiel</h3>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Burgers zijn niet langer elke vijf jaar figurant. Via een beveiligd, open-source <strong>AI-burgerprofiel</strong> kiest elke kiezer zelf over welke thema's hij of zij permanent wil meebeslissen (begroting, fiscaliteit, zorg, energie, onderwijs).
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-navy font-medium">
+                            <li class="flex items-start gap-2">
+                                <span class="text-gold-dark font-bold">✓</span>
+                                <span><strong>Geen partijpropaganda:</strong> De AI vat wetsvoorstellen en cijfers van de administratie neutraal samen op maat van jouw gekozen thema's.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-gold-dark font-bold">✓</span>
+                                <span><strong>Permanente stembus:</strong> Tussentijdse stemmomenten bepalen direct het mandaat van het parlement.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Rol 2: Parlement, Regering & Administratie -->
+                    <div class="bg-navy text-white rounded-3xl p-6 sm:p-7 border-2 border-navy shadow-sm relative overflow-hidden">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-white/10 text-gold font-heading font-black text-base flex items-center justify-center border border-white/15">
+                                §
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-heading font-bold uppercase tracking-wider text-gold-light">Agenda, Demarcatie &amp; Uitvoering</span>
+                                <h3 class="font-heading font-extrabold text-lg text-white">Parlement, Regering &amp; Administratie</h3>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-200 leading-relaxed mb-4">
+                            Parlement en regering zijn geen almachtige partijmachines meer die wetten opdringen, maar bewakers van het wettelijk kader, de <strong>beslissingsdemarcatie</strong> en de zakelijke uitvoering.
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-100 font-medium">
+                            <li class="flex items-start gap-2">
+                                <span class="text-gold font-bold">✓</span>
+                                <span><strong>Agenda &amp; Demarcatie:</strong> Parlement en regering bakenen helder af wat grondwettelijk, Europees en budgettair mogelijk is voordat burgers stemmen.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-gold font-bold">✓</span>
+                                <span><strong>Uitvoering met topexperten:</strong> Ministers sturen de uitvoering aan en steunen rechtstreeks op de vakexperten van de overheidsadministratie.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTIE 2: 6 INSTITUTIONELE SYSTEEMHERVORMINGEN ==================== -->
+    <section id="systeemhervorming" class="py-16 sm:py-20 bg-civic border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-heading font-bold uppercase tracking-widest text-gold-dark">Programma &amp; Wetswijzigingen</span>
+                <h2 class="font-heading font-black text-2xl sm:text-4xl text-navy tracking-tight mt-1.5">
+                    6 concrete breekpunten om de particratie af te schaffen
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+                    Wie dezelfde spelregels behoudt, krijgt telkens opnieuw dezelfde blokkades. Forum Direct wil de wetgeving fundamenteel aanpassen langs zes heldere lijnen:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Pijler 1 -->
+                <article class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:border-navy/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-navy text-gold font-heading font-black text-base flex items-center justify-center">01</span>
+                            <span class="text-[11px] font-heading font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-50 text-gold-dark border border-gold/30">Wetswijziging</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-lg text-navy leading-snug mb-2.5">
+                            Directe democratie &amp; AI-profiel wettelijk verankeren
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Pas de Grondwet en kieswetgeving aan zodat tussentijdse volksraadplegingen rechtskracht krijgen. Via een <strong>persoonlijk AI-profiel</strong> krijgen burgers neutrale analyses op maat en kunnen ze permanent per thema meestemmen — los van partijprogramma's.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-semibold text-navy">
+                        Resultaat: Permanente inspraak in plaats van 1 stem om de 5 jaar.
+                    </div>
+                </article>
+
+                <!-- Pijler 2 -->
+                <article class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:border-navy/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-gold text-navy font-heading font-black text-base flex items-center justify-center">02</span>
+                            <span class="text-[11px] font-heading font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-rose-50 text-rose-800 border border-rose-200">Nul euro subsidie</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-lg text-navy leading-snug mb-2.5">
+                            Stop de partijfinanciering met belastinggeld
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Schaf de tientallen miljoenen euro's aan publieke dotaties voor politieke partijen af. Partijen mogen enkel bestaan als <strong>vrijwillige ideeënfabrieken en denktanks</strong>, gefinancierd door hun eigen leden — niet als rijke marketingmachines op kosten van de belastingbetaler.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-semibold text-navy">
+                        Resultaat: Partijen worden denktanks, geen machtsbolwerken.
+                    </div>
+                </article>
+
+                <!-- Pijler 3 -->
+                <article class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:border-navy/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-navy text-gold font-heading font-black text-base flex items-center justify-center">03</span>
+                            <span class="text-[11px] font-heading font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 text-navy">Uitvoerende Macht</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-lg text-navy leading-snug mb-2.5">
+                            Ministers als uitvoerders, geen partijbonzen
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            In de particratie gedragen ministers zich als onderhandelaars van hun partijvoorzitter. Forum Direct herstelt de scheiding der machten: ministers zijn <strong>professionele uitvoerders</strong> die beslissingen van burgers en parlement omzetten in concreet beleid.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-semibold text-navy">
+                        Resultaat: Einde aan perceptiepolitiek en ego-conflicten.
+                    </div>
+                </article>
+
+                <!-- Pijler 4 -->
+                <article class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:border-navy/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-gold text-navy font-heading font-black text-base flex items-center justify-center">04</span>
+                            <span class="text-[11px] font-heading font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">Kennis &amp; Vakmanschap</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-lg text-navy leading-snug mb-2.5">
+                            Herwaardeer de experten van de administratie
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Bouw de opgeblazen politieke kabinetten af en val opnieuw voluit terug op de <strong>onafhankelijke experten van de overheidsadministratie</strong> (Planbureau, FOD Financiën, vakadministraties) voor objectieve cijfers, beleidsdoorrekening en uitvoering.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-semibold text-navy">
+                        Resultaat: Beleid op basis van feiten, niet op partijspin.
+                    </div>
+                </article>
+
+                <!-- Pijler 5 -->
+                <article class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:border-navy/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-navy text-gold font-heading font-black text-base flex items-center justify-center">05</span>
+                            <span class="text-[11px] font-heading font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-50 text-gold-dark border border-gold/30">Minder Politici</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-lg text-navy leading-snug mb-2.5">
+                            Verklein het parlement &amp; snoei drastisch in regionale zetels
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            België telt honderden parlementsleden verspreid over het federale parlement en de vele regionale en gemeenschapsparlementen. Wij willen het federale parlement afslanken én vooral het <strong>totaal aantal regionale parlementsleden fors verminderen</strong>.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-semibold text-navy">
+                        Resultaat: Minder versnippering, minder postjes, lagere kosten.
+                    </div>
+                </article>
+
+                <!-- Pijler 6 -->
+                <article class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:border-navy/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-gold text-navy font-heading font-black text-base flex items-center justify-center">06</span>
+                            <span class="text-[11px] font-heading font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 text-navy">Spelregels</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-lg text-navy leading-snug mb-2.5">
+                            Helderezetting van Agenda &amp; Beslissingsdemarcatie
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Regering en parlement dragen de verantwoordelijkheid voor een transparante beleidsagenda en de <strong>beslissingsdemarcatie</strong>: zij leggen vooraf het budgettaire en wettelijke kader vast (zoals een saneringsdoel van € 10 miljard), waarbinnen burgers de inhoudelijke keuzes maken.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-semibold text-navy">
+                        Resultaat: Budgettaire discipline gekoppeld aan burgerkeuze.
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTIE 3: DE BEWIJSVOERING — GELEKTE BEGROTINGSTABEL 12 DEC 2026 ==================== -->
+    <section id="gelekte-begrotingstabel" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-heading font-bold uppercase tracking-widest text-gold-dark">De Bewijsvoering • Conclaaf 12 december 2026</span>
+                    <h2 class="font-heading font-black text-2xl sm:text-4xl text-navy tracking-tight mt-1.5">
+                        Wat de gelekte begrotingstabel blootlegt
+                    </h2>
+                </div>
+                <p class="text-sm text-slate-600 max-w-xl">
+                    In het oude systeem geldt: <em>niets is beslist tot alles is beslist</em>. Daardoor sneuvelde een volledige meerjarensaneeroperatie van <strong>€ 10,0 miljard</strong> over een onderling gevecht om de laatste <strong>€ 1,1 miljard</strong>.
+                </p>
+            </div>
+
+            <!-- Visuele Deconstructie van de Gelekte Tabel -->
+            <div class="bg-civic rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-6">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Totale saneringsopgave 2029</span>
+                        <div class="font-heading font-black text-2xl sm:text-3xl text-navy mt-1">€ 10,0 miljard</div>
+                        <p class="text-xs text-slate-500 mt-1">Vereist om het tekort (&gt;5% bbp) onder de Europese norm te krijgen.</p>
+                    </div>
+                    <div class="bg-navy text-white p-5 rounded-2xl">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-light">Reeds ingetekend in ontwerp-tabel</span>
+                        <div class="font-heading font-black text-2xl sm:text-3xl text-white mt-1">€ 8,9 miljard <span class="text-base font-bold text-gold">(89%)</span></div>
+                        <p class="text-xs text-slate-300 mt-1">Meegenomen in de prullenmand door de alles-of-niets logica.</p>
+                    </div>
+                    <div class="bg-amber-50 p-5 rounded-2xl border-2 border-gold">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-dark">Het twistpunt van 12 december</span>
+                        <div class="font-heading font-black text-2xl sm:text-3xl text-navy mt-1">€ 1,1 miljard <span class="text-base font-bold text-gold-dark">(11%)</span></div>
+                        <p class="text-xs text-slate-700 mt-1">Origineel ingevuld als index-ingreep; bij mildering tot € 400–500 mln ontstond een gat van € 600–700 mln.</p>
+                    </div>
+                </div>
+
+                <!-- 10 Miljard Voortgangsbalk -->
+                <div>
+                    <div class="flex justify-between text-xs font-bold text-navy mb-2">
+                        <span>€ 8,9 mld (Klaar voor parlementaire stemming &amp; uitvoering)</span>
+                        <span class="text-gold-dark">Breekpunt: € 1,1 mld (€ 1.100 mln)</span>
+                    </div>
+                    <div class="w-full h-6 bg-white rounded-full overflow-hidden flex p-0.5 border border-slate-200">
+                        <div class="h-full bg-navy rounded-l-full flex items-center justify-center text-xs font-bold text-white" style="width: 89%;">89% • € 8,9 miljard</div>
+                        <div class="h-full bg-gold rounded-r-full flex items-center justify-center text-xs font-extrabold text-navy" style="width: 11%;">11%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- De 4 Knelpunten uit de Gelekte Begrotingstabel -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-heading font-extrabold uppercase tracking-wider text-rose-700">Knelpunt 1 • € 1,1 miljard</span>
+                        <span class="text-xs font-bold text-slate-400">Index vs. Zorg &amp; Pensioenen</span>
+                    </div>
+                    <h3 class="font-heading font-bold text-base text-navy mb-2">De index-ingreep en het gat van € 600 à € 700 miljoen</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        De ontwerp-tabel voorzag een ingreep van <strong>€ 1,1 miljard op de loonindexering</strong>. Toen een beperking tot € 400 à € 500 miljoen werd besproken en het resterende gat van <strong>€ 600 à € 700 miljoen</strong> richting gezondheidszorg en pensioenen schoof, trok Vooruit de stekker eruit.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-heading font-extrabold uppercase tracking-wider text-amber-700">Knelpunt 2 • € 2 mld → € 4,5 mld</span>
+                        <span class="text-xs font-bold text-slate-400">Loonlasten vs. Bedrijfssubsidies</span>
+                    </div>
+                    <h3 class="font-heading font-bold text-base text-navy mb-2">Lastenverlaging op arbeid en € 500 mln eerste aanwervingen</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        CD&amp;V beschouwde de geplande loonlastenverlaging (€ 2 mld op korte termijn, oplopend tot € 4,5 mld in 2030) als onaantastbaar en wilde snoeien in bedrijfssubsidies zoals <strong>€ 500 miljoen voor eerste aanwervingen</strong> — een veto voor MR en N-VA.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-heading font-extrabold uppercase tracking-wider text-navy">Knelpunt 3 • Fiscaliteit</span>
+                        <span class="text-xs font-bold text-slate-400">Btw &amp; Grote Vermogens</span>
+                    </div>
+                    <h3 class="font-heading font-bold text-base text-navy mb-2">Geen nieuwe belastingen vs. solidariteitsbijdrage</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        MR hield vast aan zijn absolute veto tegen belastingverhogingen en een brede btw-hervorming, terwijl linkse en centrumpartners een grotere bijdrage uit <strong>grote vermogens</strong> eisten om de koopkracht te ontzien.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-heading font-extrabold uppercase tracking-wider text-emerald-700">Knelpunt 4 • Overheid &amp; Zorg</span>
+                        <span class="text-xs font-bold text-slate-400">Langdurig zieken &amp; Defensie</span>
+                    </div>
+                    <h3 class="font-heading font-bold text-base text-navy mb-2">Verhoogde tegemoetkoming, langdurig zieken &amp; NAVO-norm</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Ook over de besparingen bij <strong>langdurig zieken</strong>, de hervorming van de <strong>verhoogde tegemoetkoming</strong> in de gezondheidszorg en het groeipad van defensie richting de NAVO-norm raakten de partijvoorzitters het niet eens.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTIE 4: INTERACTIEVE AI-BURGERPROFIEL & BEGROTINGSTOOL ==================== -->
+    <section id="ai-burgerprofiel-tool" class="py-16 sm:py-20 bg-civic network-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- STAP 1: PERSOONLIJK AI-BURGERPROFIEL SIMULATOR -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-navy/15 shadow-sm mb-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/20 text-navy text-xs font-heading font-bold uppercase tracking-wider mb-2">
+                            <span>Stap 1 • Ervaar hoe Forum Direct werkt</span>
+                        </div>
+                        <h2 class="font-heading font-black text-2xl sm:text-3xl text-navy tracking-tight">
+                            Stel je persoonlijk AI-Burgerprofiel in
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
+                            Kies jouw belangrijkste maatschappelijke prioriteiten. Jouw AI-assistent vertaalt dit meteen naar een objectief startvoorstel binnen de <strong>budgettaire demarcatie van € 1.100 miljoen</strong> — volledig vrij aanpasbaar.
+                        </p>
+                    </div>
+                    <div class="bg-civic px-4 py-3 rounded-2xl border border-slate-200 text-xs">
+                        <span class="font-heading font-bold text-navy block">Status Beslissingsdemarcatie</span>
+                        <span class="text-slate-600">Wettelijk doel: <strong class="text-navy">€ 1.100 miljoen</strong> (2026–2029)</span>
+                    </div>
+                </div>
+
+                <!-- 4 Prioriteits-knoppen voor het AI-Burgerprofiel -->
+                <div class="pt-6">
+                    <div class="text-xs font-heading font-bold uppercase tracking-wider text-slate-400 mb-3">
+                        Selecteer een profiel of start blanco vanaf € 0:
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                        <button type="button" onclick="applyProfile('consensus')" id="prof-btn-consensus" class="profile-btn text-left p-4 rounded-2xl border-2 border-navy bg-navy/5 transition-all">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[11px] font-heading font-extrabold uppercase text-gold-dark">AI-Profiel 1</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-navy text-white">€ 1.100 mln</span>
+                            </div>
+                            <div class="font-heading font-bold text-sm text-navy">Evenwichtige Brugbouwer</div>
+                            <p class="text-xs text-slate-600 mt-1">Focus op afslanking overheid &amp; subsidies, met milde spreiding over index, zorg en vermogen.</p>
+                        </button>
+
+                        <button type="button" onclick="applyProfile('purchasing_power')" id="prof-btn-purchasing_power" class="profile-btn text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-gold transition-all">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[11px] font-heading font-extrabold uppercase text-slate-400">AI-Profiel 2</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-navy">€ 1.100 mln</span>
+                            </div>
+                            <div class="font-heading font-bold text-sm text-navy">Koopkracht &amp; Sociale Zorg</div>
+                            <p class="text-xs text-slate-600 mt-1">0% index-ingreep en bescherming van zorg; vult het gat via kabinetten, subsidies en grote vermogens.</p>
+                        </button>
+
+                        <button type="button" onclick="applyProfile('work_economy')" id="prof-btn-work_economy" class="profile-btn text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-gold transition-all">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[11px] font-heading font-extrabold uppercase text-slate-400">AI-Profiel 3</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-navy">€ 1.100 mln</span>
+                            </div>
+                            <div class="font-heading font-bold text-sm text-navy">Werken Lonend &amp; Geen Nieuwe Taksen</div>
+                            <p class="text-xs text-slate-600 mt-1">0% vermogensbelasting en behoud loonlastenverlaging; focus op overheid, activering en indexplafond.</p>
+                        </button>
+
+                        <button type="button" onclick="applyProfile('empty')" id="prof-btn-empty" class="profile-btn text-left p-4 rounded-2xl border-2 border-dashed border-slate-300 bg-civic hover:border-navy transition-all flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[11px] font-heading font-extrabold uppercase text-slate-400">Zelf invullen</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-white text-slate-600 border border-slate-200">€ 0 mln</span>
+                            </div>
+                            <div class="font-heading font-bold text-sm text-navy">Blanco Begrotingstabel</div>
+                            <p class="text-xs text-slate-500 mt-1">Zet alle 6 bouwstenen uit het conclaaf op € 0 en schuif volledig op eigen houtje.</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Niet-intrusieve melding (geen alert()) -->
+            <div id="feedback-banner" class="hidden mb-6 rounded-2xl p-4 border text-sm font-medium flex items-center justify-between bg-white shadow-sm">
+                <div class="flex items-center gap-3">
+                    <span id="feedback-icon" class="w-2.5 h-2.5 rounded-full bg-gold flex-shrink-0"></span>
+                    <span id="feedback-text"></span>
+                </div>
+                <button type="button" onclick="document.getElementById('feedback-banner').classList.add('hidden')" class="ml-4 font-bold text-navy underline text-xs uppercase tracking-wider">Sluiten</button>
+            </div>
+
+            <!-- STAP 2: 2-KOLOMS WERKRUIMTE (LINKS DE 6 BOUWSTENEN + ADMIN-ANALYSE, RECHTS HET LIVE OVERZICHT) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- LINKER KOLOM (7 kolommen op desktop) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Weergave-schakelaar boven de maatregelen -->
+                    <div class="bg-white rounded-2xl px-5 py-4 border border-slate-200 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                        <div>
+                            <span class="text-[11px] font-heading font-bold uppercase tracking-wider text-gold-dark">Stap 2 • Verfijn de 6 bouwstenen uit het conclaaf</span>
+                            <h3 class="font-heading font-bold text-base text-navy">Kies je weergave</h3>
+                        </div>
+                        <div class="inline-flex rounded-xl bg-civic p-1 border border-slate-200">
+                            <button id="view-cards-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-heading font-bold bg-navy text-white shadow-sm transition-all">
+                                Thema-kaarten
+                            </button>
+                            <button id="view-table-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-heading font-bold text-slate-600 hover:text-navy transition-all">
+                                Overzichtstabel
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamische container voor Thema-kaarten of Overzichtstabel -->
+                    <div id="measures-container" class="space-y-6"></div>
+                </div>
+
+                <!-- RECHTER KOLOM (5 kolommen op desktop): Sticky Live Samenvattingspaneel -->
+                <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-navy/15 shadow-lg">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-heading font-bold uppercase tracking-wider text-navy">Live Jouw Begrotingsmandate</span>
+                            <span id="status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">
+                                ✓ Exact € 1,1 miljard
+                            </span>
+                        </div>
+
+                        <!-- Grote Teller -->
+                        <div class="flex items-baseline gap-2.5 mb-3">
+                            <span id="current-total" class="font-heading font-black text-4xl text-navy">€ 1.100</span>
+                            <span class="text-slate-500 font-semibold text-sm">/ € 1.100 miljoen demarcatie</span>
+                        </div>
+
+                        <!-- Voortgangsbalk -->
+                        <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200 mb-2">
+                            <div id="progress-bar" class="h-full rounded-full bg-emerald-600 transition-all duration-300" style="width: 100%;"></div>
+                        </div>
+                        <div class="flex justify-between text-[11px] font-semibold text-slate-400 mb-6">
+                            <span>€ 0 mln</span>
+                            <span>€ 550 mln</span>
+                            <span class="text-navy font-bold">Doel: € 1.100 mln</span>
+                        </div>
+
+                        <!-- Visuele Verdelingsbalk: Wie draagt jouw plan? -->
+                        <div class="bg-civic rounded-2xl p-4 border border-slate-200/90 mb-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-heading font-bold text-navy">Wie draagt de inspanning?</span>
+                                <span class="text-[11px] text-slate-500 font-medium">Doorrekening administratie</span>
+                            </div>
+                            <div id="stakeholder-bar" class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden flex mb-3"></div>
+                            <div id="stakeholder-legend" class="grid grid-cols-2 gap-2 text-xs"></div>
+                        </div>
+
+                        <!-- Live Lijstje van alleen jouw gekozen maatregelen -->
+                        <div class="mb-6">
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span class="text-xs font-heading font-bold uppercase tracking-wider text-slate-500">Actieve bouwstenen</span>
+                                <span id="selected-count-badge" class="text-xs font-bold text-navy">5 van 6 actief</span>
+                            </div>
+                            <div id="live-selected-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+                        </div>
+
+                        <!-- Primaire Indien-knop -->
+                        <button id="submit-vote-btn" type="button" class="w-full py-4 px-6 rounded-2xl font-heading font-bold text-sm sm:text-base bg-emerald-600 hover:bg-emerald-700 text-white shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5">
+                            <span id="submit-btn-label">Dien mijn burgerstem in</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </button>
+
+                        <p class="text-[11px] text-slate-400 text-center mt-3">
+                            Jouw keuze wordt omgezet in een bindend parlementair richtsnoer en getoetst op <strong>Common Ground</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== SECTIE 5: RESULTAATKAART & STEMPAS NA INDIENING ==================== -->
+            <div id="consensus-results" class="hidden mt-12 bg-white rounded-3xl p-6 sm:p-10 border-2 border-emerald-500/50 shadow-xl transition-all">
+                <!-- Bovenaan: Bevestigingsheader & Score -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-slate-200">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-heading font-bold uppercase tracking-wider mb-3">
+                            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                            Burgerstem Geregistreerd • Parlementair Mandaat Berekend
+                        </div>
+                        <h3 class="font-heading font-black text-2xl sm:text-3xl text-navy">
+                            Jouw Persoonlijke Common Ground Score
+                        </h3>
+                        <p class="text-slate-600 text-sm sm:text-base mt-1.5 max-w-2xl">
+                            Jouw begrotingsplan van <strong id="result-user-total" class="text-navy">€ 1.100 miljoen</strong> is vergeleken met <strong id="total-voters-count" class="text-navy">1.894</strong> Belgische burgers over alle gewesten heen.
+                        </p>
+                    </div>
+
+                    <!-- Visuele Score Kaart -->
+                    <div class="bg-civic rounded-2xl p-6 border border-slate-200 flex items-center gap-5 flex-shrink-0">
+                        <div class="w-20 h-20 rounded-full bg-white border-4 border-gold flex flex-col items-center justify-center shadow-sm">
+                            <span id="common-ground-score" class="font-heading font-black text-2xl text-navy leading-none">89%</span>
+                            <span class="text-[10px] font-bold uppercase text-gold-dark mt-0.5">Overlap</span>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Consensus-profiel</div>
+                            <div id="common-ground-label" class="font-heading font-extrabold text-lg text-navy">Sterke Brugbouwer</div>
+                            <p id="common-ground-desc" class="text-xs text-slate-600 mt-1 max-w-[250px]">
+                                Jouw combinatie doorbreekt de partijveto's van 12 december 2026.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vergelijking Conclaaf 12 dec 2026 vs. Forum Direct Systeem -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8 pb-8 border-b border-slate-200">
+                    <div class="bg-civic rounded-2xl p-6 border border-slate-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-heading font-bold text-base text-navy">Jouw ingediende begrotingspakket</h4>
+                            <span id="summary-badge-total" class="px-3 py-1 rounded-lg bg-navy text-gold font-heading font-extrabold text-xs">Totaal: € 1.100 mln</span>
+                        </div>
+                        <ul id="user-selected-summary" class="space-y-2.5 text-sm"></ul>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border-2 border-navy/15 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[11px] font-heading font-bold uppercase tracking-wider text-gold-dark">Systeemwissel in de praktijk</span>
+                            <h4 class="font-heading font-bold text-base text-navy mt-1 mb-4">
+                                Oude Particratie (12 dec) vs. Forum Direct
+                            </h4>
+                            <div class="space-y-3.5 text-xs sm:text-sm">
+                                <div class="p-3.5 rounded-xl bg-rose-50/80 border border-rose-200/80">
+                                    <span class="font-bold text-rose-950 block mb-1">✗ Oude Particratie:</span>
+                                    <p class="text-slate-700 leading-relaxed">
+                                        Gesubsidieerde partijmachines en kabinetten hielden elkaar in een wurggreep over de laatste € 1,1 miljard, waardoor de regering viel en € 8,9 miljard aan hervormingen verdween.
+                                    </p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200">
+                                    <span class="font-bold text-emerald-950 block mb-1">✓ Forum Direct (Nieuwe Wetgeving):</span>
+                                    <p id="breakthrough-dynamic-text" class="text-slate-700 leading-relaxed"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Burgerdraagvlak per maatregel -->
+                <div class="mt-8 pb-8 border-b border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                        <h4 class="font-heading font-bold text-lg text-navy">
+                            Draagvlak per maatregel via AI-Burgerprofielen (NL / FR / DE)
+                        </h4>
+                        <span class="text-xs font-semibold text-navy bg-gold/20 px-3 py-1 rounded-full">
+                            &gt; 60% steun = Directe uitvoeringsopdracht voor ministers
+                        </span>
+                    </div>
+                    <div id="community-bars" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+
+                <!-- Definitieve Bevestiging & Sluit je aan bij de beweging -->
+                <div class="mt-8 bg-civic rounded-2xl p-6 border border-slate-200">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div class="max-w-xl">
+                            <h4 class="font-heading font-bold text-base text-navy">
+                                Steun het wetsvoorstel &amp; ontvang het Burgerkompas
+                            </h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                                Laat optioneel je e-mailadres achter om op de hoogte te blijven van onze burgerpetitie voor het afschaffen van partijfinanciering, het verkleinen van de parlementen en de invoering van het AI-stemrecht.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+                            <input id="citizen-email-input" type="email" placeholder="jouw.naam@voorbeeld.be (optioneel)" class="px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy focus:outline-none focus:border-navy min-w-[250px]" />
+                            <button id="confirm-citizen-vote-btn" type="button" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold text-xs uppercase tracking-wider transition-all shadow-sm whitespace-nowrap">
+                                ✓ Bevestig stem &amp; steun
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <button id="edit-choice-btn" type="button" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:border-navy text-navy font-heading font-bold text-xs transition-all">
+                            ← Terug &amp; schuifregelaars aanpassen
+                        </button>
+                        <button id="copy-compromise-btn" type="button" class="px-5 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white font-heading font-bold text-xs transition-all flex items-center gap-2">
+                            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                            </svg>
+                            <span>Kopieer &amp; deel mijn stempas</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-slate-200 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <svg class="w-10 h-8" viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M46 14C26.1177 14 10 28.3269 10 46C10 54.456 13.684 62.147 19.708 67.878L14 82L30.25 75.81C35.12 77.24 40.44 78 46 78C65.8823 78 82 63.6731 82 46C82 28.3269 65.8823 14 46 14Z" stroke="#0E2244" stroke-width="6.5" stroke-linejoin="round"/>
+                    <path d="M74 14C93.8823 14 110 28.3269 110 46C110 54.456 106.316 62.147 100.292 67.878L106 82L89.75 75.81C84.88 77.24 79.56 78 74 78C54.1177 78 38 63.6731 38 46C38 28.3269 54.1177 14 74 14Z" stroke="#0E2244" stroke-width="6.5" stroke-linejoin="round"/>
+                    <path d="M35 16C39 31 48 41 60 46C72 41 81 31 85 16" stroke="#D6A835" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M35 76C39 61 48 51 60 46C72 51 81 61 85 76" stroke="#D6A835" stroke-width="5.5" stroke-linecap="round"/>
+                    <circle cx="60" cy="46" r="7.5" fill="#0E2244"/>
+                </svg>
+                <span class="font-heading font-black text-lg text-navy tracking-tight">FORUM <span class="text-gold">DIRECT</span></span>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-500 text-center">
+                Geen partijfinanciering • Kleinere parlementen • Directe democratie via AI • <span class="text-navy font-bold">NL</span> | FR | DE
+            </div>
+            <div class="text-xs text-slate-400">&copy; 2026 Forum Direct België</div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGICA ==================== -->
+    <script>
+        // 3 Overzichtelijke thema-groepen voor de keuzekaarten
+        const themeGroups = [
+            {
+                id: 'theme_gov_subsidies',
+                number: '1',
+                title: 'Overheid, Kabinetten & Bedrijfssubsidies',
+                subtitle: 'Snoei in politieke overhead, partijfinanciering en versnipperde RSZ-subsidies'
+            },
+            {
+                id: 'theme_work_index',
+                number: '2',
+                title: 'Loonindex, Lasten op Arbeid & Langdurig Zieken',
+                subtitle: 'De kernknelpunten uit de gelekte begrotingstabel van 12 december 2026'
+            },
+            {
+                id: 'theme_wealth',
+                number: '3',
+                title: 'Vermogen & Rechtvaardige Lastenverdeling',
+                subtitle: 'Solidariteitsbijdrage op grote vermogens als alternatief voor zorgbesparingen'
+            }
+        ];
+
+        // Stakeholdercategorieën voor heldere kleurlabels en live verdelingsbalk
+        const stakeholderMeta = {
+            overheid: { label: 'Overheid & Politiek', badgeClass: 'bg-navy text-white', barColor: '#0E2244', dotClass: 'bg-navy' },
+            bedrijven: { label: 'Bedrijven', badgeClass: 'bg-amber-100 text-amber-900', barColor: '#D6A835', dotClass: 'bg-gold' },
+            gezinnen: { label: 'Gezinnen & Arbeid', badgeClass: 'bg-sky-100 text-sky-900', barColor: '#0284C7', dotClass: 'bg-sky-600' },
+            vermogen: { label: 'Grote Vermogens', badgeClass: 'bg-emerald-100 text-emerald-900', barColor: '#059669', dotClass: 'bg-emerald-600' }
+        };
+
+        // De 6 beleidsmaatregelen uit de gelekte begrotingstabel met doorrekening van de administratie
+        const budgetMeasures = [
+            {
+                id: 'gov_apparatus',
+                themeId: 'theme_gov_subsidies',
+                stakeholder: 'overheid',
+                title: 'Afschaffing partijfinanciering, kabinetten & parlementaire overhead',
+                oneLiner: 'Stopzetting van publieke partijdotaties, afslanking van kabinetten en vermindering van regionale parlementsleden.',
+                maxAmount: 300,
+                step: 50,
+                baseSupport: 91,
+                bridgeWeight: 97,
+                purchasingPowerImpact: 'Nul euro kost voor gezinnen; bespaart rechtstreeks op politieke overhead en dubbel werk.',
+                pros: 'Sterkste draagvlak over alle taalgrenzen heen; herstelt meteen de geloofwaardigheid van het bestuur.',
+                cons: 'Doorrekening administratie (FOD Financiën): maximaal € 300 mln structureel haalbaar tegen 2029.'
+            },
+            {
+                id: 'business_subsidies',
+                themeId: 'theme_gov_subsidies',
+                stakeholder: 'bedrijven',
+                title: 'Plafonnering bedrijfssubsidies (o.a. € 500 mln eerste aanwervingen)',
+                oneLiner: 'Gerichte hervorming van de RSZ-korting voor eerste aanwervingen en generieke loonsubsidies.',
+                maxAmount: 450,
+                step: 50,
+                baseSupport: 69,
+                bridgeWeight: 90,
+                purchasingPowerImpact: 'Geen directe impact op het nettoloon of de koopkracht van gezinnen.',
+                pros: 'Planbureau-analyse: veel bedrijfssubsidies hebben een hoog meeneemeffect zonder extra jobcreatie.',
+                cons: 'Kan voor startende zelfstandigen en kleine kmo’s de loonkost van een eerste werknemer licht verhogen.'
+            },
+            {
+                id: 'index_high_inflation',
+                themeId: 'theme_work_index',
+                stakeholder: 'gezinnen',
+                title: 'Gemilderde indexaanpassing bij piekinflatie (in plaats van € 1,1 mld)',
+                oneLiner: 'Tragere indexaanpassing enkel bij inflatiepieken boven 4%, met volledige bescherming van laagste lonen en uitkeringen.',
+                maxAmount: 500,
+                step: 50,
+                baseSupport: 59,
+                bridgeWeight: 86,
+                purchasingPowerImpact: 'Geen ingreep van € 1,1 mld; enkel een tijdelijke vertraging op hoge lonen bij extreme inflatie.',
+                pros: 'Dicht een groot deel van het begrotingsgat en beschermt onze exportconcurrentiekracht.',
+                cons: 'Vereist een flankerende maatregel elders om het resterende gat van € 600–700 mln op te vangen.'
+            },
+            {
+                id: 'phased_tax_cut',
+                themeId: 'theme_work_index',
+                stakeholder: 'gezinnen',
+                title: 'Gefaseerde uitrol loonlastenverlaging (€ 2 mld → € 4,5 mld)',
+                oneLiner: 'Behoud van de beloofde lastenverlaging op arbeid, maar gespreid over een realistischer meerjarentraject.',
+                maxAmount: 350,
+                step: 50,
+                baseSupport: 67,
+                bridgeWeight: 91,
+                purchasingPowerImpact: 'Nettoloon stijgt gegarandeerd, maar in twee geleidelijke stappen in plaats van één grote sprong.',
+                pros: 'Voorkomt dat de lastenverlaging op arbeid geschrapt moet worden zoals dreigde op 12 december.',
+                cons: 'Werknemers voelen het volledige koopkrachtvoordeel iets later op hun loonbrief.'
+            },
+            {
+                id: 'healthcare_reintegration',
+                themeId: 'theme_work_index',
+                stakeholder: 'overheid',
+                title: 'Herintegratie langdurig zieken & gerichte controle zorgbudget',
+                oneLiner: 'Snellere begeleiding naar aangepast werk en objectieve controle op de verhoogde tegemoetkoming.',
+                maxAmount: 400,
+                step: 50,
+                baseSupport: 63,
+                bridgeWeight: 88,
+                purchasingPowerImpact: 'Geen lineaire besparing op zorgkwaliteit of pensioenen; hogere inkomens bij werkhervatting.',
+                pros: 'Verhoogt de werkzaamheidsgraad en houdt de sociale zekerheid structureel betaalbaar.',
+                cons: 'Vraagt medische zorgvuldigheid van de vakadministraties zodat kwetsbare patiënten beschermd blijven.'
+            },
+            {
+                id: 'wealth_solidarity',
+                themeId: 'theme_wealth',
+                stakeholder: 'vermogen',
+                title: 'Solidariteitsbijdrage op hoogste vermogens (> € 1 miljoen)',
+                oneLiner: 'Gerichte bijdrage op zeer grote financiële vermogens, met volledige vrijstelling van de gezinswoning.',
+                maxAmount: 450,
+                step: 50,
+                baseSupport: 65,
+                bridgeWeight: 83,
+                purchasingPowerImpact: 'Geen impact op modale gezinnen, spaarders of pensioensparen.',
+                pros: 'Brengt een evenwichtige lastenverdeling die een veto op zorgbesparingen overbodig maakt.',
+                cons: 'Gevoelig bij economische actoren die vrezen voor kapitaalvlucht of bijkomende fiscaliteit.'
+            }
+        ];
+
+        // AI-Burgerprofielen (elk exact € 1.100 miljoen) + Blanco start
+        const aiProfiles = {
+            consensus: {
+                label: 'Evenwichtige Brugbouwer',
+                values: {
+                    gov_apparatus: 300,
+                    business_subsidies: 250,
+                    index_high_inflation: 150,
+                    phased_tax_cut: 150,
+                    healthcare_reintegration: 100,
+                    wealth_solidarity: 150
+                }
+            },
+            purchasing_power: {
+                label: 'Koopkracht & Sociale Zorg',
+                values: {
+                    gov_apparatus: 300,
+                    business_subsidies: 350,
+                    index_high_inflation: 0,
+                    phased_tax_cut: 0,
+                    healthcare_reintegration: 100,
+                    wealth_solidarity: 350
+                }
+            },
+            work_economy: {
+                label: 'Werken Lonend & Geen Nieuwe Taksen',
+                values: {
+                    gov_apparatus: 300,
+                    business_subsidies: 150,
+                    index_high_inflation: 350,
+                    phased_tax_cut: 0,
+                    healthcare_reintegration: 300,
+                    wealth_solidarity: 0
+                }
+            },
+            empty: {
+                label: 'Blanco Begrotingstabel',
+                values: {
+                    gov_apparatus: 0,
+                    business_subsidies: 0,
+                    index_high_inflation: 0,
+                    phased_tax_cut: 0,
+                    healthcare_reintegration: 0,
+                    wealth_solidarity: 0
+                }
+            }
+        };
+
+        const TARGET_AMOUNT = 1100;
+        let allocations = { ...aiProfiles.consensus.values };
+        let activeProfileKey = 'consensus';
+        let viewMode = 'cards'; // 'cards' of 'table'
+        let expandedAiIds = new Set();
+        let hasSubmitted = false;
+        let totalVoters = 1893;
+
+        // Herstel opgeslagen sessie
+        try {
+            const saved = localStorage.getItem('forum_direct_v4_state');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                if (parsed && parsed.allocations) {
+                    budgetMeasures.forEach(m => {
+                        if (typeof parsed.allocations[m.id] === 'number') {
+                            allocations[m.id] = parsed.allocations[m.id];
+                        }
+                    });
+                    activeProfileKey = parsed.activeProfileKey || null;
+                    if (parsed.hasSubmitted) {
+                        hasSubmitted = true;
+                        totalVoters = 1894;
+                    }
+                }
+            }
+        } catch (e) {}
+
+        function getTotalAllocated() {
+            return Object.values(allocations).reduce((sum, val) => sum + val, 0);
+        }
+
+        // Render linker kolom: Thema-kaarten OF Overzichtstabel
+        function renderMeasuresContainer() {
+            const container = document.getElementById('measures-container');
+            container.innerHTML = '';
+
+            if (viewMode === 'table') {
+                // Overzichtstabel weergave met directe +/- regelaars
+                const wrapper = document.createElement('div');
+                wrapper.className = 'bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden';
+                wrapper.innerHTML = `
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-civic border-b border-slate-200 text-[11px] font-heading font-bold uppercase tracking-wider text-slate-500">
+                                    <th class="py-3.5 px-4">Bouwsteen uit gelekte tabel</th>
+                                    <th class="py-3.5 px-3">Doelgroep</th>
+                                    <th class="py-3.5 px-3">Steun</th>
+                                    <th class="py-3.5 px-4 text-right">Jouw inzet</th>
+                                </tr>
+                            </thead>
+                            <tbody id="compact-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                        </table>
+                    </div>
+                `;
+                container.appendChild(wrapper);
+                const tbody = wrapper.querySelector('#compact-table-body');
+
+                budgetMeasures.forEach(m => {
+                    const currentVal = allocations[m.id] || 0;
+                    const st = stakeholderMeta[m.stakeholder];
+                    const tr = document.createElement('tr');
+                    tr.className = currentVal > 0 ? 'bg-amber-50/35' : 'hover:bg-slate-50';
+                    tr.innerHTML = `
+                        <td class="py-3.5 px-4">
+                            <div class="font-heading font-bold text-xs sm:text-sm text-navy">${m.title}</div>
+                            <div class="text-xs text-slate-500 mt-0.5">${m.oneLiner}</div>
+                        </td>
+                        <td class="py-3.5 px-3 whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${st.badgeClass}">${st.label}</span>
+                        </td>
+                        <td class="py-3.5 px-3 whitespace-nowrap font-heading font-bold text-xs text-navy">
+                            ${m.baseSupport}%
+                        </td>
+                        <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                            <div class="inline-flex items-center gap-1.5">
+                                <button type="button" onclick="adjustAmount('${m.id}', -${m.step})" ${currentVal <= 0 ? 'disabled' : ''} class="w-7 h-7 rounded-lg font-heading font-black text-sm flex items-center justify-center border ${
+                                    currentVal <= 0 ? 'bg-slate-100 text-slate-300 border-slate-200' : 'bg-white text-navy border-slate-300 hover:bg-navy hover:text-white'
+                                }">−</button>
+                                <span class="min-w-[76px] text-center px-2 py-1 rounded-lg font-heading font-extrabold text-xs ${
+                                    currentVal > 0 ? 'bg-gold text-navy' : 'bg-slate-100 text-slate-500'
+                                }">€ ${currentVal}/${m.maxAmount}</span>
+                                <button type="button" onclick="adjustAmount('${m.id}', ${m.step})" ${currentVal >= m.maxAmount ? 'disabled' : ''} class="w-7 h-7 rounded-lg font-heading font-black text-sm flex items-center justify-center border ${
+                                    currentVal >= m.maxAmount ? 'bg-slate-100 text-slate-300 border-slate-200' : 'bg-white text-navy border-slate-300 hover:bg-navy hover:text-white'
+                                }">+</button>
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+                return;
+            }
+
+            // Standaard Thema-kaarten weergave
+            themeGroups.forEach(group => {
+                const groupMeasures = budgetMeasures.filter(m => m.themeId === group.id);
+                const groupSubtotal = groupMeasures.reduce((sum, m) => sum + (allocations[m.id] || 0), 0);
+
+                const section = document.createElement('div');
+                section.className = 'bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm';
+
+                section.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-navy text-gold font-heading font-black text-sm flex items-center justify-center">
+                                ${group.number}
+                            </span>
+                            <div>
+                                <h3 class="font-heading font-bold text-base sm:text-lg text-navy leading-tight">${group.title}</h3>
+                                <p class="text-xs text-slate-500">${group.subtitle}</p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-lg bg-civic border border-slate-200 font-heading font-extrabold text-xs text-navy">
+                            Subtotaal: € ${groupSubtotal} mln
+                        </span>
+                    </div>
+                    <div class="space-y-4" id="group-list-${group.id}"></div>
+                `;
+
+                container.appendChild(section);
+                const listEl = section.querySelector(`#group-list-${group.id}`);
+
+                groupMeasures.forEach(measure => {
+                    const currentVal = allocations[measure.id] || 0;
+                    const isActive = currentVal > 0;
+                    const isAiOpen = expandedAiIds.has(measure.id);
+                    const st = stakeholderMeta[measure.stakeholder];
+
+                    const card = document.createElement('div');
+                    card.className = `rounded-2xl p-4 sm:p-5 border-2 transition-all ${
+                        isActive
+                            ? 'bg-white border-navy/80 shadow-sm'
+                            : 'bg-civic/60 border-slate-200/90 hover:border-gold'
+                    }`;
+
+                    card.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold ${st.badgeClass}">${st.label}</span>
+                                <span class="text-[11px] font-semibold text-slate-500">Burgerdraagvlak: <strong class="text-navy">${measure.baseSupport}%</strong></span>
+                            </div>
+                            <span class="px-3 py-1 rounded-lg font-heading font-extrabold text-xs sm:text-sm ${
+                                isActive ? 'bg-gold text-navy' : 'bg-slate-200/80 text-slate-600'
+                            }">
+                                € ${currentVal} / € ${measure.maxAmount} mln
+                            </span>
+                        </div>
+
+                        <h4 class="font-heading font-bold text-base sm:text-lg text-navy leading-snug mb-1.5">
+                            ${measure.title}
+                        </h4>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                            ${measure.oneLiner}
+                        </p>
+
+                        <!-- Slider + +/- knoppen -->
+                        <div class="bg-civic p-3.5 rounded-xl border border-slate-200/90 mb-3">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-heading font-bold text-navy">Kies bedrag (stappen van € 50 mln):</span>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="adjustAmount('${measure.id}', -${measure.step})" ${currentVal <= 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg font-heading font-black text-base flex items-center justify-center border transition-colors ${
+                                        currentVal <= 0
+                                            ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed'
+                                            : 'bg-white text-navy border-slate-300 hover:bg-navy hover:text-white'
+                                    }" aria-label="Verlaag">−</button>
+                                    <span class="min-w-[74px] text-center font-heading font-extrabold text-xs sm:text-sm text-navy">€ ${currentVal} mln</span>
+                                    <button type="button" onclick="adjustAmount('${measure.id}', ${measure.step})" ${currentVal >= measure.maxAmount ? 'disabled' : ''} class="w-8 h-8 rounded-lg font-heading font-black text-base flex items-center justify-center border transition-colors ${
+                                        currentVal >= measure.maxAmount
+                                            ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed'
+                                            : 'bg-white text-navy border-slate-300 hover:bg-navy hover:text-white'
+                                    }" aria-label="Verhoog">+</button>
+                                </div>
+                            </div>
+                            <input
+                                type="range"
+                                min="0"
+                                max="${measure.maxAmount}"
+                                step="${measure.step}"
+                                value="${currentVal}"
+                                oninput="setAmount('${measure.id}', this.value)"
+                                class="civic-slider"
+                                aria-label="${measure.title}"
+                            />
+                        </div>
+
+                        <!-- Uitklapbare AI & Administratie-analyse -->
+                        <div>
+                            <button type="button" onclick="toggleAiAnalysis('${measure.id}')" class="w-full flex items-center justify-between px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-heading font-bold text-navy transition-colors">
+                                <span class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-gold"></span>
+                                    AI-Samenvatting &amp; Doorrekening Administratie
+                                </span>
+                                <svg class="w-4 h-4 text-slate-500 transition-transform duration-200 ${isAiOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+
+                            <div class="${isAiOpen ? 'block' : 'hidden'} mt-2 p-3.5 rounded-xl bg-civic border border-slate-200 text-xs space-y-2">
+                                <div>
+                                    <strong class="text-navy">Koopkrachtimpact:</strong>
+                                    <span class="text-slate-600">${measure.purchasingPowerImpact}</span>
+                                </div>
+                                <div class="pt-1.5 border-t border-slate-200/80">
+                                    <strong class="text-emerald-700">+ Doorrekening &amp; Voordeel:</strong>
+                                    <span class="text-slate-600">${measure.pros}</span>
+                                </div>
+                                <div class="pt-1.5 border-t border-slate-200/80">
+                                    <strong class="text-amber-700">- Aandachtspunt:</strong>
+                                    <span class="text-slate-600">${measure.cons}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    listEl.appendChild(card);
+                });
+            });
+        }
+
+        // Update het sticky rechter samenvattingspaneel
+        function updateLiveSummaryPanel() {
+            const total = getTotalAllocated();
+            document.getElementById('current-total').textContent = `€ ${total.toLocaleString('nl-BE')}`;
+
+            const pct = Math.min((total / TARGET_AMOUNT) * 100, 100);
+            const progressBarEl = document.getElementById('progress-bar');
+            const statusBadgeEl = document.getElementById('status-badge');
+            const submitVoteBtn = document.getElementById('submit-vote-btn');
+            const submitBtnLabel = document.getElementById('submit-btn-label');
+
+            progressBarEl.style.width = `${pct}%`;
+
+            if (total < TARGET_AMOUNT) {
+                const remaining = TARGET_AMOUNT - total;
+                statusBadgeEl.textContent = `Nog € ${remaining} mln nodig`;
+                statusBadgeEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900';
+                progressBarEl.className = 'h-full rounded-full bg-gradient-to-r from-navy to-gold transition-all duration-300';
+                submitVoteBtn.className = 'w-full py-4 px-6 rounded-2xl font-heading font-bold text-sm bg-navy hover:bg-navy-light text-white shadow-sm transition-all flex items-center justify-center gap-2';
+                submitBtnLabel.textContent = `Nog € ${remaining} mln nodig binnen demarcatie`;
+            } else {
+                const extra = total - TARGET_AMOUNT;
+                statusBadgeEl.textContent = extra === 0 ? '✓ Exact € 1,1 miljard' : `✓ Demarcatie gehaald (+€ ${extra} mln)`;
+                statusBadgeEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900';
+                progressBarEl.className = 'h-full rounded-full bg-emerald-600 transition-all duration-300';
+                submitVoteBtn.className = 'w-full py-4 px-6 rounded-2xl font-heading font-bold text-sm sm:text-base bg-emerald-600 hover:bg-emerald-700 text-white shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5 ring-2 ring-emerald-500/30';
+                submitBtnLabel.textContent = 'Dien mijn burgerstem in';
+            }
+
+            // Live stakeholder-verdeling
+            const totalsByStakeholder = { overheid: 0, bedrijven: 0, gezinnen: 0, vermogen: 0 };
+            budgetMeasures.forEach(m => {
+                totalsByStakeholder[m.stakeholder] += (allocations[m.id] || 0);
+            });
+
+            const barEl = document.getElementById('stakeholder-bar');
+            const legendEl = document.getElementById('stakeholder-legend');
+            barEl.innerHTML = '';
+            legendEl.innerHTML = '';
+
+            Object.keys(stakeholderMeta).forEach(key => {
+                const meta = stakeholderMeta[key];
+                const amount = totalsByStakeholder[key];
+                const sharePct = total > 0 ? Math.round((amount / total) * 100) : 0;
+
+                if (sharePct > 0) {
+                    const seg = document.createElement('div');
+                    seg.style.width = `${sharePct}%`;
+                    seg.style.backgroundColor = meta.barColor;
+                    seg.className = 'h-full transition-all duration-300';
+                    seg.title = `${meta.label}: € ${amount} mln (${sharePct}%)`;
+                    barEl.appendChild(seg);
+                }
+
+                const legItem = document.createElement('div');
+                legItem.className = 'flex items-center justify-between bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/80';
+                legItem.innerHTML = `
+                    <span class="flex items-center gap-1.5 text-slate-600 font-medium truncate">
+                        <span class="w-2.5 h-2.5 rounded-full flex-shrink-0 ${meta.dotClass}"></span>
+                        <span class="truncate">${meta.label}</span>
+                    </span>
+                    <span class="font-heading font-extrabold text-navy ml-1">${sharePct}%</span>
+                `;
+                legendEl.appendChild(legItem);
+            });
+
+            // Live lijstje van gekozen bouwstenen
+            const chosen = budgetMeasures.filter(m => (allocations[m.id] || 0) > 0);
+            document.getElementById('selected-count-badge').textContent = `${chosen.length} van ${budgetMeasures.length} actief`;
+
+            const listEl = document.getElementById('live-selected-list');
+            listEl.innerHTML = '';
+
+            if (chosen.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-4 rounded-xl bg-civic border border-dashed border-slate-300 text-xs text-slate-500 text-center">
+                        Nog geen maatregelen gekozen. Selecteer bovenaan een AI-profiel of schuif links met de regelaars.
+                    </div>
+                `;
+            } else {
+                chosen.forEach(m => {
+                    const val = allocations[m.id];
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-civic border border-slate-200/80 text-xs';
+                    row.innerHTML = `
+                        <span class="font-medium text-slate-700 truncate">${m.title}</span>
+                        <span class="font-heading font-extrabold text-navy whitespace-nowrap">+€ ${val} mln</span>
+                    `;
+                    listEl.appendChild(row);
+                });
+            }
+        }
+
+        function refreshAllViews() {
+            renderMeasuresContainer();
+            updateLiveSummaryPanel();
+            updateProfileHighlight();
+            if (hasSubmitted && getTotalAllocated() >= TARGET_AMOUNT) {
+                renderConsensusOverview();
+            }
+        }
+
+        function updateProfileHighlight() {
+            document.querySelectorAll('.profile-btn').forEach(btn => {
+                btn.classList.remove('border-navy', 'bg-navy/5');
+                btn.classList.add('border-slate-200', 'bg-white');
+            });
+            if (activeProfileKey) {
+                const activeBtn = document.getElementById(`prof-btn-${activeProfileKey}`);
+                if (activeBtn) {
+                    activeBtn.classList.remove('border-slate-200', 'bg-white');
+                    activeBtn.classList.add('border-navy', 'bg-navy/5');
+                }
+            }
+        }
+
+        // Pas AI-Burgerprofiel toe
+        function applyProfile(key) {
+            const prof = aiProfiles[key];
+            if (!prof) return;
+            activeProfileKey = key;
+            allocations = { ...prof.values };
+            document.getElementById('feedback-banner').classList.add('hidden');
+            refreshAllViews();
+        }
+
+        // Pas bedrag aan met +/- knoppen
+        function adjustAmount(id, delta) {
+            const measure = budgetMeasures.find(m => m.id === id);
+            if (!measure) return;
+            activeProfileKey = null;
+            const current = allocations[id] || 0;
+            allocations[id] = Math.max(0, Math.min(measure.maxAmount, current + delta));
+            refreshAllViews();
+        }
+
+        // Stel bedrag in via slider
+        function setAmount(id, rawValue) {
+            const measure = budgetMeasures.find(m => m.id === id);
+            if (!measure) return;
+            activeProfileKey = null;
+            allocations[id] = Math.max(0, Math.min(measure.maxAmount, parseInt(rawValue, 10) || 0));
+            refreshAllViews();
+        }
+
+        // Toggle AI & Administratie-analyse
+        function toggleAiAnalysis(id) {
+            if (expandedAiIds.has(id)) {
+                expandedAiIds.delete(id);
+            } else {
+                expandedAiIds.add(id);
+            }
+            renderMeasuresContainer();
+        }
+
+        // Weergave-schakelaar: Thema-kaarten vs. Overzichtstabel
+        document.getElementById('view-cards-btn').addEventListener('click', () => {
+            viewMode = 'cards';
+            document.getElementById('view-cards-btn').className = 'px-3.5 py-2 rounded-lg text-xs font-heading font-bold bg-navy text-white shadow-sm transition-all';
+            document.getElementById('view-table-btn').className = 'px-3.5 py-2 rounded-lg text-xs font-heading font-bold text-slate-600 hover:text-navy transition-all';
+            renderMeasuresContainer();
+        });
+
+        document.getElementById('view-table-btn').addEventListener('click', () => {
+            viewMode = 'table';
+            document.getElementById('view-table-btn').className = 'px-3.5 py-2 rounded-lg text-xs font-heading font-bold bg-navy text-white shadow-sm transition-all';
+            document.getElementById('view-cards-btn').className = 'px-3.5 py-2 rounded-lg text-xs font-heading font-bold text-slate-600 hover:text-navy transition-all';
+            renderMeasuresContainer();
+        });
+
+        function showFeedback(msg, type = 'info') {
+            const banner = document.getElementById('feedback-banner');
+            const textEl = document.getElementById('feedback-text');
+            const iconEl = document.getElementById('feedback-icon');
+            textEl.textContent = msg;
+
+            if (type === 'success') {
+                banner.className = 'mb-6 rounded-2xl p-4 border border-emerald-300 bg-emerald-50 text-emerald-950 text-sm font-medium flex items-center justify-between shadow-sm';
+                iconEl.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600 flex-shrink-0';
+            } else if (type === 'warning') {
+                banner.className = 'mb-6 rounded-2xl p-4 border border-amber-300 bg-amber-50 text-amber-950 text-sm font-medium flex items-center justify-between shadow-sm';
+                iconEl.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 flex-shrink-0';
+            } else {
+                banner.className = 'mb-6 rounded-2xl p-4 border border-slate-300 bg-white text-navy text-sm font-medium flex items-center justify-between shadow-sm';
+                iconEl.className = 'w-2.5 h-2.5 rounded-full bg-gold flex-shrink-0';
+            }
+            banner.classList.remove('hidden');
+        }
+
+        // Indien-knop handler
+        document.getElementById('submit-vote-btn').addEventListener('click', () => {
+            const total = getTotalAllocated();
+            if (total < TARGET_AMOUNT) {
+                const remaining = TARGET_AMOUNT - total;
+                showFeedback(`Je zit momenteel op € ${total} miljoen. Binnen de wettelijke beslissingsdemarcatie van € 1.100 miljoen ontbreekt nog € ${remaining} miljoen. Kies een AI-profiel bovenaan of verhoog een bouwsteen.`, 'warning');
+                document.getElementById('feedback-banner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            document.getElementById('feedback-banner').classList.add('hidden');
+            if (!hasSubmitted) {
+                hasSubmitted = true;
+                totalVoters += 1;
+            }
+
+            try {
+                localStorage.setItem('forum_direct_v4_state', JSON.stringify({
+                    allocations,
+                    activeProfileKey,
+                    hasSubmitted: true
+                }));
+            } catch (e) {}
+
+            renderConsensusOverview();
+            const resultsEl = document.getElementById('consensus-results');
+            resultsEl.classList.remove('hidden');
+            resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // Bereken en toon Common Ground Score na indiening
+        function renderConsensusOverview() {
+            const total = getTotalAllocated();
+            let weightedScoreSum = 0;
+            let activeCount = 0;
+
+            budgetMeasures.forEach(m => {
+                const val = allocations[m.id] || 0;
+                if (val > 0) {
+                    weightedScoreSum += val * m.bridgeWeight;
+                    activeCount += 1;
+                }
+            });
+
+            const baseAvg = total > 0 ? (weightedScoreSum / total) : 0;
+            const balanceBonus = activeCount >= 4 ? 3 : (activeCount >= 3 ? 1 : -2);
+            const finalScore = Math.min(97, Math.max(68, Math.round(baseAvg + balanceBonus)));
+
+            document.getElementById('result-user-total').textContent = `€ ${total.toLocaleString('nl-BE')} miljoen`;
+            document.getElementById('summary-badge-total').textContent = `Totaal: € ${total.toLocaleString('nl-BE')} mln`;
+            document.getElementById('total-voters-count').textContent = totalVoters.toLocaleString('nl-BE');
+            document.getElementById('common-ground-score').textContent = `${finalScore}%`;
+
+            const labelEl = document.getElementById('common-ground-label');
+            const descEl = document.getElementById('common-ground-desc');
+
+            if (finalScore >= 88) {
+                labelEl.textContent = 'Uitzonderlijke Brugbouwer';
+                descEl.textContent = 'Zeer hoge overlap over taal- en ideologiegrenzen heen; ideaal voor directe parlementaire uitvoering.';
+            } else if (finalScore >= 82) {
+                labelEl.textContent = 'Sterk Middencompromis';
+                descEl.textContent = 'Jouw combinatie verbindt koopkrachtbescherming met gezonde overheidsfinanciën.';
+            } else {
+                labelEl.textContent = 'Uitgesproken Burgerkeuze';
+                descEl.textContent = 'Duidelijke keuzes met enkele scherpe accenten voor het nationale burgerdebat.';
+            }
+
+            // Samenvatting van gekozen maatregelen
+            const summaryListEl = document.getElementById('user-selected-summary');
+            summaryListEl.innerHTML = '';
+            const chosenMeasures = budgetMeasures.filter(m => (allocations[m.id] || 0) > 0);
+
+            chosenMeasures.forEach(m => {
+                const val = allocations[m.id];
+                const li = document.createElement('li');
+                li.className = 'flex items-center justify-between gap-3 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80';
+                li.innerHTML = `
+                    <span class="text-slate-700 font-medium">${m.title}</span>
+                    <span class="font-heading font-extrabold text-navy whitespace-nowrap">+ € ${val} mln</span>
+                `;
+                summaryListEl.appendChild(li);
+            });
+
+            document.getElementById('breakthrough-dynamic-text').textContent =
+                `Burgers combineren hier ${chosenMeasures.length} bouwstenen tot exact € ${total} miljoen. Het afgeslankte parlement legt deze meerderheidskeuze wettelijk vast en de ministers voeren ze met de experten van de administratie uit — zonder blokkerende partijvoorzitters.`;
+
+            // Draagvlak per maatregel
+            const communityBarsEl = document.getElementById('community-bars');
+            communityBarsEl.innerHTML = '';
+
+            const sorted = [...budgetMeasures].sort((a, b) => b.baseSupport - a.baseSupport);
+            sorted.forEach(m => {
+                const userVal = allocations[m.id] || 0;
+                const picked = userVal > 0;
+                const pct = picked ? Math.min(98, m.baseSupport + 1) : m.baseSupport;
+                const hasMandate = pct >= 60;
+
+                const item = document.createElement('div');
+                item.className = 'bg-civic rounded-xl p-4 border border-slate-200/90';
+                item.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <div>
+                            <span class="font-heading font-bold text-xs sm:text-sm text-navy block">${m.title}</span>
+                            <div class="flex flex-wrap items-center gap-2 mt-1">
+                                ${picked
+                                    ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-gold/35 text-navy">Jouw inzet: € ${userVal} mln</span>`
+                                    : `<span class="text-[11px] font-medium text-slate-400">Niet geselecteerd (€ 0 mln)</span>`
+                                }
+                                ${hasMandate ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">Meerderheid</span>' : ''}
+                            </div>
+                        </div>
+                        <span class="font-heading font-black text-base text-navy">${pct}%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-slate-200">
+                        <div class="h-full rounded-full ${hasMandate ? 'bg-navy' : 'bg-gold'}" style="width: ${pct}%;"></div>
+                    </div>
+                `;
+                communityBarsEl.appendChild(item);
+            });
+        }
+
+        // Terug & schuifregelaars aanpassen
+        document.getElementById('edit-choice-btn').addEventListener('click', () => {
+            document.getElementById('ai-burgerprofiel-tool').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // Definitief bevestigen
+        document.getElementById('confirm-citizen-vote-btn').addEventListener('click', () => {
+            const total = getTotalAllocated();
+            const emailVal = document.getElementById('citizen-email-input').value.trim();
+            const emailNote = emailVal ? ` We sturen het burgerkompas en onze petitie voor de systeemhervorming naar ${emailVal}.` : '';
+            showFeedback(`Bedankt! Jouw burgerstem van € ${total.toLocaleString('nl-BE')} miljoen is geregistreerd.${emailNote}`, 'success');
+            document.getElementById('feedback-banner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Kopieer stempas
+        document.getElementById('copy-compromise-btn').addEventListener('click', () => {
+            const total = getTotalAllocated();
+            const lines = budgetMeasures
+                .filter(m => (allocations[m.id] || 0) > 0)
+                .map(m => `• ${m.title}: +€ ${allocations[m.id]} mln`)
+                .join('\n');
+
+            const text = `Mijn AI-burgerstem op Forum Direct voor de laatste € 1,1 miljard (Totaal: € ${total} mln):\n${lines}\n\nStop de partijfinanciering, verklein de parlementen en geef burgers directe inspraak via AI!`;
+            const area = document.createElement('textarea');
+            area.value = text;
+            document.body.appendChild(area);
+            area.select();
+            try {
+                document.execCommand('copy');
+                showFeedback('Jouw stempas en begrotingscompromis zijn gekopieerd naar het klembord!', 'success');
+            } catch (err) {
+                showFeedback('Kopiëren is niet gelukt in deze browser.', 'warning');
+            }
+            document.body.removeChild(area);
+        });
+
+        // Mobiel menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Initiële render
+        refreshAllViews();
+        if (hasSubmitted && getTotalAllocated() >= TARGET_AMOUNT) {
+            document.getElementById('consensus-results').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
